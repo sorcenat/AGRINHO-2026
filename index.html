@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Agro Forte - Futuro Sustentável</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#081c15;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* FUNDO ANIMADO */
+
+    body::before{
+      content:'';
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:linear-gradient(-45deg,#081c15,#1b4332,#2d6a4f,#40916c);
+      background-size:400% 400%;
+      animation:fundo 10s ease infinite;
+      z-index:-1;
+    }
+
+    @keyframes fundo{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    /* TOPO */
+
+    header{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+    }
+
+    .hero{
+      max-width:900px;
+      animation:aparecer 1.5s ease;
+    }
+
+    .hero h1{
+      font-size:clamp(3rem,8vw,6rem);
+      text-transform:uppercase;
+      font-weight:800;
+      line-height:1.1;
+
+      background:linear-gradient(90deg,#fff,#8dffb3,#52ff87);
+
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      margin-top:25px;
+      font-size:1.3rem;
+      line-height:1.8;
+      color:#d7ffe4;
+    }
+
+    .hero button{
+      margin-top:35px;
+      padding:18px 40px;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(90deg,#52ff87,#00c853);
+      color:#03210d;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.4s;
+      font-size:1rem;
+      box-shadow:0 10px 30px rgba(82,255,135,0.5);
+    }
+
+    .hero button:hover{
+      transform:scale(1.08);
+      box-shadow:0 15px 40px rgba(82,255,135,0.8);
+    }
+
+    /* SEÇÕES */
+
+    section{
+      padding:100px 8%;
+    }
+
+    .titulo{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .titulo h2{
+      font-size:3rem;
+      margin-bottom:15px;
+      color:#8dffb3;
+    }
+
+    .titulo p{
+      color:#e7fff0;
+      font-size:1.1rem;
+    }
+
+    /* CARDS */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:25px;
+      padding:35px;
+      transition:0.5s;
+      backdrop-filter:blur(10px);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:'';
+      position:absolute;
+      width:180px;
+      height:180px;
+      background:rgba(82,255,135,0.1);
+      border-radius:50%;
+      top:-60px;
+      right:-60px;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      font-size:1.5rem;
+      color:#b6ffca;
+    }
+
+    .card p{
+      line-height:1.8;
+      color:#effff4;
+    }
+
+    /* IMPACTO */
+
+    .impacto{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:center;
+      gap:50px;
+    }
+
+    .texto{
+      flex:1 1 450px;
+    }
+
+    .texto h2{
+      font-size:3rem;
+      margin-bottom:25px;
+      color:#8dffb3;
+    }
+
+    .texto p{
+      line-height:1.9;
+      color:#effff4;
+      font-size:1.1rem;
+    }
+
+    .visual{
+      flex:1 1 350px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .circulo{
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      background:radial-gradient(circle,#52ff87 0%,#081c15 70%);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      font-size:2rem;
+      font-weight:800;
+      box-shadow:0 0 40px rgba(82,255,135,0.5);
+      animation:pulsar 3s infinite;
+    }
+
+    @keyframes pulsar{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.05);}
+      100%{transform:scale(1);}
+    }
+
+    /* NÚMEROS */
+
+    .numeros{
+      margin-top:70px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:30px;
+    }
+
+    .numero{
+      background:rgba(255,255,255,0.07);
+      border-radius:20px;
+      padding:40px 20px;
+      text-align:center;
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .numero h3{
+      font-size:3rem;
+      color:#52ff87;
+    }
+
+    .numero p{
+      margin-top:10px;
+      color:#effff4;
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:50px 20px;
+      text-align:center;
+      background:rgba(0,0,0,0.3);
+      margin-top:80px;
+    }
+
+    footer h2{
+      color:#8dffb3;
+      margin-bottom:15px;
+    }
+
+    footer p{
+      color:#d7ffe4;
+    }
+
+    @keyframes aparecer{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVO */
+
+    @media(max-width:768px){
+
+      .hero p{
+        font-size:1rem;
+      }
+
+      .titulo h2,
+      .texto h2{
+        font-size:2.2rem;
+      }
+
+      .circulo{
+        width:240px;
+        height:240px;
+        font-size:1.5rem;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <div class="hero">
+
+      <h1>
+        Agro Forte<br>
+        Futuro Sustentável
+      </h1>
+
+      <p>
+        O equilíbrio entre produção agrícola e preservação ambiental
+        é o caminho para um futuro mais verde, produtivo e consciente.
+      </p>
+
+      <button onclick="document.getElementById('sobre').scrollIntoView()">
+        Explorar o Futuro
+      </button>
+
+    </div>
+
+  </header>
+
+  <section id="sobre">
+
+    <div class="titulo">
+
+      <h2>Produzir com Responsabilidade</h2>
+
+      <p>
+        Tecnologia, inovação e sustentabilidade caminhando juntas no campo.
+      </p>
+
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>🌱 Agricultura Sustentável</h3>
+
+        <p>
+          Técnicas modernas que preservam o solo,
+          economizam água e aumentam a produtividade.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🚜 Tecnologia no Campo</h3>
+
+        <p>
+          Drones, sensores e inteligência agrícola
+          produzindo mais com eficiência.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🌎 Preservação Ambiental</h3>
+
+        <p>
+          Produção alinhada à proteção das florestas,
+          rios e biodiversidade.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>☀ Energia Renovável</h3>
+
+        <p>
+          Uso de energia limpa fortalecendo
+          o agro sustentável do futuro.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section>
+
+    <div class="impacto">
+
+      <div class="texto">
+
+        <h2>O Futuro Está no Equilíbrio</h2>
+
+        <p>
+          O agronegócio moderno une tecnologia,
+          responsabilidade ambiental e inovação.
+          Produzir alimentos sem destruir a natureza
+          é o maior desafio — e também a maior missão.
+        </p>
+
+      </div>
+
+      <div class="visual">
+
+        <div class="circulo">
+          Agro + Natureza
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="numeros">
+
+      <div class="numero">
+        <h3>+80%</h3>
+        <p>Eficiência agrícola</p>
+      </div>
+
+      <div class="numero">
+        <h3>-60%</h3>
+        <p>Desperdício de água</p>
+      </div>
+
+      <div class="numero">
+        <h3>100%</h3>
+        <p>Compromisso sustentável</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+
+    <h2>Agro Forte • Futuro Sustentável</h2>
+
+    <p>
+      Equilíbrio entre produção e meio ambiente
+      para transformar o amanhã.
+    </p>
+
+  </footer>
+
+</body>
+</html>
